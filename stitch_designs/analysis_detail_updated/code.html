@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Manrope:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c2c7ce",
+                    "primary-container": "#d6e3ff",
+                    "error": "#ba1a1a",
+                    "surface-container": "#edeeef",
+                    "tertiary-fixed": "#cbe6ff",
+                    "on-secondary-fixed": "#380c04",
+                    "on-secondary-fixed-variant": "#703629",
+                    "surface-tint": "#005db2",
+                    "on-primary-container": "#001b3f",
+                    "on-error-container": "#93000a",
+                    "primary": "#005db2",
+                    "on-tertiary-container": "#004b71",
+                    "on-secondary-container": "#703629",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary": "#535f70",
+                    "secondary-fixed-dim": "#ffb4a4",
+                    "on-primary-fixed-variant": "#001b3f",
+                    "inverse-on-surface": "#f0f1f2",
+                    "background": "#f8f9fa",
+                    "tertiary-container": "#cbe6ff",
+                    "outline": "#72777f",
+                    "surface": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "on-primary-fixed": "#001b3f",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-fixed-variant": "#004b71",
+                    "on-error": "#ffffff",
+                    "tertiary": "#21638d",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#ffdad2",
+                    "on-tertiary-fixed": "#001e30",
+                    "primary-fixed": "#d6e3ff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#93cdfc",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-surface-variant": "#42474e",
+                    "secondary-container": "#d9e3f9",
+                    "on-surface": "#191c1d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#a9c7ff",
+                    "inverse-primary": "#a9c7ff",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-40">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#F8F9FA] dark:bg-gray-900 flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#005DB2]" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="font-headline font-bold text-sm tracking-tight text-[#191C1D]">11:16</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#005DB2]" data-icon="battery_very_low">battery_very_low</span>
+</div>
+</header>
+<main class="pt-20 px-6 max-w-2xl mx-auto space-y-10">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center space-y-2">
+<span class="px-4 py-1.5 bg-secondary-container text-on-surface-variant rounded-full text-[10px] font-bold uppercase tracking-widest font-label">Shopping Category</span>
+<h1 class="text-on-surface font-headline font-extrabold text-[3.5rem] leading-none tracking-tighter">
+                $179.01
+            </h1>
+<p class="text-on-surface-variant font-medium text-sm">This Month • 14 Transactions</p>
+</section>
+<!-- Time Filter Chips -->
+<div class="flex justify-center gap-2">
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-semibold font-label hover:opacity-80 transition-transform active:scale-95">Day</button>
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-semibold font-label hover:opacity-80 transition-transform active:scale-95">Week</button>
+<button class="px-5 py-2 bg-primary text-on-primary rounded-full text-xs font-semibold font-label shadow-lg shadow-primary/20 transition-transform active:scale-95">Month</button>
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-semibold font-label hover:opacity-80 transition-transform active:scale-95">Year</button>
+</div>
+<!-- Trend Chart Bento -->
+<div class="bg-surface-container-lowest rounded-xl p-8 aspect-video relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline font-semibold text-lg text-on-surface">Spending Trend</h3>
+<span class="material-symbols-outlined text-tertiary" data-icon="insights">insights</span>
+</div>
+<!-- Abstract Chart Representation -->
+<div class="absolute bottom-0 left-0 w-full h-3/4 flex items-end px-4 gap-1">
+<div class="flex-1 bg-tertiary-container rounded-t-full h-2/5 opacity-60"></div>
+<div class="flex-1 bg-tertiary-container rounded-t-full h-3/5 opacity-70"></div>
+<div class="flex-1 bg-tertiary-container rounded-t-full h-2/4 opacity-80"></div>
+<div class="flex-1 bg-primary rounded-t-full h-4/5"></div>
+<div class="flex-1 bg-tertiary-container rounded-t-full h-3/6 opacity-80"></div>
+<div class="flex-1 bg-tertiary-container rounded-t-full h-2/3 opacity-70"></div>
+<div class="flex-1 bg-tertiary-container rounded-t-full h-1/2 opacity-60"></div>
+</div>
+<!-- Floating Data Point -->
+<div class="absolute top-1/2 left-2/3 -translate-x-1/2 -translate-y-1/2 bg-on-surface text-surface text-[10px] px-3 py-1.5 rounded-full font-bold shadow-xl">
+                Peak: $42.50
+            </div>
+</div>
+<!-- Transaction Feed -->
+<div class="space-y-6">
+<div class="flex justify-between items-end px-2">
+<h2 class="font-headline font-bold text-xl text-on-surface">Details</h2>
+<button class="text-primary font-bold text-xs uppercase tracking-wider">Export PDF</button>
+</div>
+<!-- Bento List -->
+<div class="space-y-4">
+<!-- Transaction 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between group cursor-pointer transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface text-base">Luxury Apparel Co.</h4>
+<p class="text-on-surface-variant text-xs font-medium">Oct 12 • 4:20 PM</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-headline font-extrabold text-on-surface">-$120.00</span>
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container grayscale group-hover:grayscale-0 transition-all">
+<img alt="Receipt preview" class="w-full h-full object-cover" data-alt="Close-up of a neatly folded paper store receipt with modern black typography on a textured white surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEf1lecgX3AFBPNeMN5JnDbOxLVo4wCATb4-uEfhnt_zek48wiTvU4KDiBtHGn46UT-BIZd9ejwAseZm-o5QyN0O8gRhCpaRBmcHfRWKuwV7XfzPxpMzegaE4Pzys_8RtsJ1gEFDwsIXJuA4V7-4mefjuE6KAVuEACJD5pGz49IOWFdVRoYHdBhPa3XwYQe9g_eni17FLe03UYfCzboBnzxBz8Pg_HybjeDj3rHIxZIIAG0V38FT1kj-SiPLshjap7a6cXWYPnPg"/>
+</div>
+</div>
+</div>
+<!-- Transaction 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between group cursor-pointer transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="local_mall">local_mall</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface text-base">Organic Grocery</h4>
+<p class="text-on-surface-variant text-xs font-medium">Oct 08 • 11:15 AM</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-headline font-extrabold text-on-surface">-$42.50</span>
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container grayscale group-hover:grayscale-0 transition-all">
+<img alt="Receipt preview" class="w-full h-full object-cover" data-alt="Blurred detail of a thermal printed shop receipt with faded logos and text on thin paper stock" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZSxqmBMr-3Y-faJgh3JKqjO6okNl1ue4bfpoQj0blqbKq6sz9sEFGbUhurn9jlg1nJvO5QFj1YGsfRo-IK3buT9seMlFsh3x_8JCo2an8vfnCbFIrWFu-q4jqFrnkH8nX6aIbc1q0G2teKVKOD36l-491o8GbKe6NDooZCa9EunMbXtlJOShFW-inJoLro7-BWsxrC49BMkqv77atkFi3t-ott-dcDNfhU5E0pKl5TOg7izYFq7bWa75ARk81rhOYwgwGZ8eECg"/>
+</div>
+</div>
+</div>
+<!-- Transaction 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between group cursor-pointer transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="storefront">storefront</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface text-base">Vintage Market</h4>
+<p class="text-on-surface-variant text-xs font-medium">Oct 03 • 02:45 PM</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-headline font-extrabold text-on-surface">-$16.51</span>
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container grayscale group-hover:grayscale-0 transition-all">
+<img alt="Receipt preview" class="w-full h-full object-cover" data-alt="A handheld small paper receipt being held between fingers with a blurred urban retail background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOxDoN7087O0EfcxDoBf_frRICy_zIUYt5L9uz6gDxSVs8Jg_ukGMtPCzSRckeENAZ6MhRjjQWXN2ax374BLNnfdunR6f-Q981tf_uHY6Os1NNcbh-ppPoLvOYEHSU53K-c8Bp6dkuRRQuLW6abYwsft5PG_q87CQaJuGAcul0T1Ncl9HcE6RFp2JNbK9LZzmu84dA2OFKcv3bMZ57qY7N-C25i81TgfJwnXskOP5Jvhq-5D9Rh1pt0Tmo6jNmU63qw1DuhXVumw"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Navigation Shell (BottomNavBar) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-8 pt-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-t-[3rem] shadow-[0_-8px_32px_rgba(25,28,29,0.04)]">
+<!-- Add -->
+<a class="flex flex-col items-center justify-center text-gray-400 p-4 hover:text-[#005DB2] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Add</span>
+</a>
+<!-- Voice (Active FAB Logic) -->
+<a class="flex flex-col items-center justify-center bg-[#005DB2] text-white rounded-full w-16 h-16 -mt-8 shadow-lg shadow-[#005DB2]/20 active:scale-90 duration-200 ease-out relative" href="#">
+<div class="absolute inset-0 bg-white/20 rounded-full blur-xl opacity-50"></div>
+<span class="material-symbols-outlined text-2xl z-10" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest hidden">Voice</span>
+</a>
+<!-- Search -->
+<a class="flex flex-col items-center justify-center text-gray-400 p-4 hover:text-[#005DB2] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="search">search</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Search</span>
+</a>
+</nav>
+<!-- Overlay Voice Interaction Indicator (Decorative/Contextual) -->
+<div class="fixed bottom-28 left-1/2 -translate-x-1/2 px-6 py-2 bg-on-surface/90 text-surface rounded-full text-[10px] font-bold uppercase tracking-tighter opacity-0 animate-pulse pointer-events-none">
+        Listening...
+    </div>
+</body></html>

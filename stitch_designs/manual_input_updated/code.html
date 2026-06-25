@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c4c7cf",
+                    "primary-container": "#d6e3ff",
+                    "error": "#ba1a1a",
+                    "surface-container": "#edeeef",
+                    "tertiary-fixed": "#cbe6ff",
+                    "on-secondary-fixed": "#001d32",
+                    "on-secondary-fixed-variant": "#3a4857",
+                    "surface-tint": "#005db6",
+                    "on-primary-container": "#001b3e",
+                    "on-error-container": "#93000a",
+                    "primary": "#005db6",
+                    "on-tertiary-container": "#004b71",
+                    "on-secondary-container": "#0b1d2c",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary": "#526070",
+                    "secondary-fixed-dim": "#b9c8da",
+                    "on-primary-fixed-variant": "#00468c",
+                    "inverse-on-surface": "#f0f1f2",
+                    "background": "#f8f9fa",
+                    "tertiary-container": "#cbe6ff",
+                    "outline": "#73777f",
+                    "surface": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "on-primary-fixed": "#001b3e",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-fixed-variant": "#004b71",
+                    "on-error": "#ffffff",
+                    "tertiary": "#21638d",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#d5e4f7",
+                    "on-tertiary-fixed": "#001e30",
+                    "primary-fixed": "#d6e3ff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#93cdfc",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-surface-variant": "#43474e",
+                    "secondary-container": "#d5e4f7",
+                    "on-surface": "#191c1d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#a9c7ff",
+                    "inverse-primary": "#a9c7ff",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Manrope', sans-serif;
+      }
+      .font-headline {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .soft-glow {
+        box-shadow: 0 8px 32px rgba(0, 93, 182, 0.15);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top Navigation -->
+<nav class="bg-[#F8F9FA] dark:bg-gray-900 flex justify-between items-center w-full px-6 py-4 fixed top-0 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#005db6] font-bold">arrow_back</span>
+<span class="Plus Jakarta Sans bold text-sm tracking-tight text-[#005db6]">11:16</span>
+</div>
+<div class="text-lg font-bold text-[#191C1D] dark:text-[#F8F9FA] font-headline">New Expense</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-500">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-gray-500">battery_very_low</span>
+</div>
+</nav>
+<!-- Content Canvas -->
+<main class="pt-24 px-6 max-w-lg mx-auto">
+<!-- Hero Amount Section -->
+<section class="mb-8 text-center">
+<label class="text-secondary text-[10px] uppercase tracking-widest font-bold block mb-2">Transaction Amount</label>
+<div class="flex items-baseline justify-center gap-1">
+<span class="text-headline-md font-headline text-on-surface-variant opacity-50">$</span>
+<input class="bg-transparent border-none text-center font-headline text-5xl font-extrabold focus:ring-0 w-48 text-on-surface" placeholder="0.00" type="text" value="0.00"/>
+</div>
+</section>
+<!-- Form Bento Grid -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Category Picker -->
+<div class="col-span-2 bg-secondary-container p-6 rounded-xl flex items-center justify-between group transition-transform active:scale-95">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 bg-on-secondary-container rounded-full flex items-center justify-center text-secondary-container">
+<span class="material-symbols-outlined text-3xl">restaurant</span>
+</div>
+<div>
+<p class="text-secondary font-bold text-xs uppercase tracking-widest">Category</p>
+<p class="font-headline text-xl text-on-secondary-container">Dining &amp; Drinks</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-secondary-container opacity-40">expand_more</span>
+</div>
+<!-- Date & Time Row -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-1">
+<p class="text-gray-400 font-bold text-[10px] uppercase tracking-widest">Date</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">calendar_today</span>
+<p class="font-headline font-semibold text-on-surface">Oct 24, 2023</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-1">
+<p class="text-gray-400 font-bold text-[10px] uppercase tracking-widest">Time</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">schedule</span>
+<p class="font-headline font-semibold text-on-surface">08:45 PM</p>
+</div>
+</div>
+<!-- Note Input -->
+<div class="col-span-2 bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-1">
+<p class="text-gray-400 font-bold text-[10px] uppercase tracking-widest">Note</p>
+<input class="bg-transparent border-none p-0 font-headline text-lg font-semibold text-on-surface focus:ring-0 placeholder:text-surface-dim" placeholder="What was this for?" type="text" value="Steak night"/>
+</div>
+<!-- Attach Photo Section -->
+<div class="col-span-2 bg-tertiary-container/30 border-2 border-dashed border-tertiary/20 p-8 rounded-xl flex flex-col items-center justify-center gap-3 transition-colors hover:bg-tertiary-container/50">
+<div class="w-12 h-12 bg-tertiary-container rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">add_a_photo</span>
+</div>
+<p class="font-headline font-bold text-tertiary text-sm">Attach Photo from gallery</p>
+<p class="text-[10px] text-tertiary opacity-60 uppercase tracking-widest">Receipts or memories</p>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-12 flex justify-center">
+<button class="w-full bg-[#005db6] text-white font-headline font-extrabold py-6 rounded-full soft-glow transition-transform active:scale-95 shadow-xl shadow-primary/20 text-lg tracking-tight">
+                Save Transaction
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-8 pt-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-t-[3rem] shadow-[0_-8px_32px_rgba(25,28,29,0.04)]">
+<div class="flex flex-col items-center justify-center text-gray-400 p-4 transition-colors hover:text-[#005db6]">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#005db6] text-white rounded-full w-16 h-16 -mt-8 shadow-lg shadow-[#005db6]/20 active:scale-90 duration-200 ease-out">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="Plus Jakarta Sans font-semibold text-[8px] uppercase tracking-tighter">Add</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-400 p-4 transition-colors hover:text-[#005db6]">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Voice</span>
+</div>
+</footer>
+<!-- Decorative Elements -->
+<div class="fixed top-0 right-0 -z-10 w-64 h-64 bg-primary-container/20 blur-[100px] rounded-full"></div>
+<div class="fixed bottom-0 left-0 -z-10 w-96 h-96 bg-tertiary-container/20 blur-[120px] rounded-full"></div>
+</body></html>

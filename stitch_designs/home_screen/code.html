@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tactile Ether Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-headline {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#e7bdb1",
+                    "primary-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface-container": "#edeeef",
+                    "tertiary-fixed": "#cbe6ff",
+                    "on-secondary-fixed": "#380c04",
+                    "on-secondary-fixed-variant": "#703629",
+                    "surface-tint": "#ba1a20",
+                    "on-primary-container": "#930010",
+                    "on-error-container": "#93000a",
+                    "primary": "#ba1a20",
+                    "on-tertiary-container": "#004b71",
+                    "on-secondary-container": "#703629",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary": "#8c4d3f",
+                    "secondary-fixed-dim": "#ffb4a4",
+                    "on-primary-fixed-variant": "#930010",
+                    "inverse-on-surface": "#f0f1f2",
+                    "background": "#f8f9fa",
+                    "tertiary-container": "#cbe6ff",
+                    "outline": "#926f65",
+                    "surface": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "on-primary-fixed": "#410003",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-fixed-variant": "#004b71",
+                    "on-error": "#ffffff",
+                    "tertiary": "#21638d",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#ffdad2",
+                    "on-tertiary-fixed": "#001e30",
+                    "primary-fixed": "#ffdad6",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#93cdfc",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-surface-variant": "#5d4037",
+                    "secondary-container": "#ffdad2",
+                    "on-surface": "#191c1d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#ffb3ac",
+                    "inverse-primary": "#ffb3ac",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- Top Status Bar (TopAppBar Context) -->
+<header class="bg-[#F8F9FA] dark:bg-gray-900 flex justify-between items-center w-full px-6 py-4 docked full-width top-0">
+<span class="Plus Jakarta Sans bold text-sm tracking-tight text-[#BA1A20] dark:text-[#FFDAD2]">11:16</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-sm text-gray-500" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-sm text-gray-500" data-icon="battery_very_low">battery_very_low</span>
+</div>
+</header>
+<main class="px-6 max-w-lg mx-auto">
+<!-- Hero Balance Section -->
+<section class="mt-8 mb-6 text-center">
+<div class="flex items-center justify-center gap-2 mb-2">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold font-headline uppercase tracking-widest">Personal</span>
+<span class="bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full text-xs font-bold font-headline uppercase tracking-widest flex items-center gap-1">
+                    this month <span class="material-symbols-outlined text-[14px]" data-icon="expand_more">expand_more</span>
+</span>
+</div>
+<div class="flex items-baseline justify-center gap-1">
+<span class="text-secondary font-headline text-3xl font-bold opacity-40">$</span>
+<h1 class="font-headline font-extrabold text-[4.5rem] leading-none tracking-tighter text-on-surface">554.8</h1>
+</div>
+</section>
+<!-- Tab Navigation -->
+<nav class="flex justify-center gap-4 mb-8">
+<button class="px-6 py-2 rounded-full font-headline font-bold text-sm bg-surface-container-high text-on-surface">Daily</button>
+<button class="px-6 py-2 rounded-full font-headline font-bold text-sm text-gray-400 hover:text-on-surface transition-colors">Monthly</button>
+<button class="px-6 py-2 rounded-full font-headline font-bold text-sm text-gray-400 hover:text-on-surface transition-colors">Yearly</button>
+</nav>
+<!-- Bento Charts Grid -->
+<div class="bg-surface-container-low rounded-xl p-6 mb-10">
+<div class="grid grid-cols-4 gap-4 items-end h-48">
+<!-- Food -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-secondary-container/30 rounded-full flex flex-col justify-end overflow-hidden" style="height: 66%;">
+<div class="bg-secondary-fixed-dim w-full" style="height: 100%;"></div>
+</div>
+<div class="bg-secondary-container w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-lg" data-icon="lunch_dining">lunch_dining</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">$72</span>
+</div>
+<!-- Shopping (Over Budget) -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full border-2 border-dashed border-primary/40 bg-primary-container/20 rounded-full flex flex-col justify-end overflow-hidden" style="height: 90%;">
+<div class="bg-primary-fixed-dim w-full" style="height: 100%;"></div>
+</div>
+<div class="bg-primary-container w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-lg" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<span class="text-[10px] font-bold text-primary">$153</span>
+</div>
+<!-- Utilities -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-tertiary-container/30 rounded-full flex flex-col justify-end overflow-hidden" style="height: 82%;">
+<div class="bg-tertiary-fixed-dim w-full" style="height: 100%;"></div>
+</div>
+<div class="bg-tertiary-container w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container text-lg" data-icon="phone_iphone">phone_iphone</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">$98</span>
+</div>
+<!-- Gaming -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-surface-container-highest rounded-full flex flex-col justify-end overflow-hidden" style="height: 81%;">
+<div class="bg-surface-dim w-full" style="height: 100%;"></div>
+</div>
+<div class="bg-surface-container-highest w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="sports_esports">sports_esports</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">$81</span>
+</div>
+</div>
+</div>
+<!-- Transaction Feed -->
+<div class="space-y-4">
+<h2 class="font-headline font-bold text-lg text-on-surface/60 mb-4 px-2">Today</h2>
+<!-- Bento Transaction Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="lunch_dining">lunch_dining</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-on-surface">Steak night</h3>
+<p class="text-xs text-on-surface-variant/60">6:42 PM • Food &amp; Drink</p>
+</div>
+</div>
+<span class="font-headline font-bold text-on-surface">$69.87</span>
+</div>
+<!-- Bento Transaction Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="movie">movie</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-on-surface">Movie night</h3>
+<p class="text-xs text-on-surface-variant/60">4:15 PM • Entertainment</p>
+</div>
+</div>
+<span class="font-headline font-bold text-on-surface">$14.50</span>
+</div>
+<!-- Bento Transaction Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="coffee">coffee</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-on-surface">Coffee</h3>
+<p class="text-xs text-on-surface-variant/60">10:30 AM • Food &amp; Drink</p>
+</div>
+</div>
+<span class="font-headline font-bold text-on-surface">$5.00</span>
+</div>
+</div>
+</main>
+<!-- Navigation Shell (BottomNavBar context) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-8 pt-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl docked full-width bottom-0 rounded-t-[3rem] shadow-[0_-8px_32px_rgba(25,28,29,0.04)]">
+<!-- Add Action -->
+<button class="flex flex-col items-center justify-center text-gray-400 p-4 hover:text-[#BA1A20] transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Add</span>
+</button>
+<!-- Search Action -->
+<button class="flex flex-col items-center justify-center text-gray-400 p-4 hover:text-[#BA1A20] transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Search</span>
+</button>
+<!-- Voice FAB (Active state mapping for Voice/Home screen) -->
+<button class="flex flex-col items-center justify-center bg-[#BA1A20] text-white rounded-full w-16 h-16 -mt-12 shadow-lg shadow-[#BA1A20]/20 scale-100 hover:scale-110 active:scale-90 transition-transform duration-200 ease-out">
+<span class="material-symbols-outlined text-3xl" data-icon="mic" data-weight="fill" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+</nav>
+<!-- Voice Input Overlay Shadow (Subtle UI depth) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-4/5 h-12 bg-surface-container-lowest rounded-full shadow-xl flex items-center px-6 gap-3 z-40 border border-on-surface/5">
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="keyboard">keyboard</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3 opacity-20"></div>
+</div>
+<span class="text-xs font-bold text-on-surface-variant/60 font-headline uppercase tracking-widest">Listening</span>
+</div>
+</body></html>

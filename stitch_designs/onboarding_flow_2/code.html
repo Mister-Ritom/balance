@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding Experience</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#e7bdb1",
+                    "primary-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface-container": "#edeeef",
+                    "tertiary-fixed": "#cbe6ff",
+                    "on-secondary-fixed": "#380c04",
+                    "on-secondary-fixed-variant": "#703629",
+                    "surface-tint": "#FFB199",
+                    "on-primary-container": "#3e0007",
+                    "on-error-container": "#93000a",
+                    "primary": "#FFB199",
+                    "on-tertiary-container": "#004b71",
+                    "on-secondary-container": "#703629",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary": "#8c4d3f",
+                    "secondary-fixed-dim": "#ffb4a4",
+                    "on-primary-fixed-variant": "#930010",
+                    "inverse-on-surface": "#f0f1f2",
+                    "background": "#f8f6f5",
+                    "tertiary-container": "#cbe6ff",
+                    "outline": "#926f65",
+                    "surface": "#f8f6f5",
+                    "surface-dim": "#d9dadb",
+                    "on-primary-fixed": "#410003",
+                    "on-primary": "#23140f",
+                    "on-background": "#23140f",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-fixed-variant": "#004b71",
+                    "on-error": "#ffffff",
+                    "tertiary": "#21638d",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#ffdad2",
+                    "on-tertiary-fixed": "#001e30",
+                    "primary-fixed": "#ffdad6",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#93cdfc",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f6f5",
+                    "on-surface-variant": "#5d4037",
+                    "secondary-container": "#ffdad2",
+                    "on-surface": "#23140f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#ffb3ac",
+                    "inverse-primary": "#ffb3ac",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "display": ["Plus Jakarta Sans"],
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }</script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f8f6f5; color: #23140f; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        ::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen overflow-x-hidden">
+<!-- Top Status Bar (Shell Component) -->
+<header class="bg-[#F8F9FA] fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4">
+<div class="Plus Jakarta Sans bold text-sm tracking-tight text-on-surface">11:16</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-lg">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-lg">battery_very_low</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex flex-col gap-8 px-6 pt-24 pb-32 max-w-lg mx-auto">
+<!-- Screen 2A: Intro -->
+<section class="min-h-[707px] flex flex-col justify-center items-center text-center">
+<div class="w-full aspect-square bg-secondary-container rounded-xl flex items-center justify-center mb-12 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-container to-transparent opacity-50"></div>
+<img alt="AI Interface" class="w-64 h-64 relative z-10 drop-shadow-xl" data-alt="Soft aesthetic 3D render of a friendly minimalist white robot with pastel peach glowing eyes floating in a clean studio space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWN3Pt0AaUxTh92R3Q6aO7ME7etqPRPMCVEDWbPbfcgYix1N1LHdjdZXEXQXqMN1CZLnjDuR1TU6xMZmYmHSDPSFg0tzeWH57X6gzXaUyWICs9NlqnbJ1oFK8Hi7HcxwuwJ8Vmmu1t9OeSmiGHvrG7wJkGYJzdXctAPLstfLr7SEEyd0SWr3osGFHBwTp-D3Ys74MGYGCnwXDzjlOxZCSWNxAYMyFdiKsjraPs-ouiRSQxaRr8HIxhQ0fBcsXjvXhuFOFYL9e19A"/>
+<div class="absolute bottom-10 right-10 w-24 h-24 bg-white/30 backdrop-blur-xl rounded-full"></div>
+</div>
+<h1 class="font-headline font-extrabold text-[2.5rem] leading-tight tracking-tight mb-4 text-on-surface">
+                Your money, managed by you, with AI intelligence.
+            </h1>
+<p class="font-body text-secondary text-lg px-4">
+                Experience a new era of personal finance where technology serves your goals.
+            </p>
+</section>
+<!-- Screen 2B: Scan -->
+<section class="min-h-[707px] flex flex-col justify-center items-center text-center">
+<div class="grid grid-cols-2 gap-4 w-full mb-12">
+<div class="col-span-2 bg-tertiary-container rounded-xl p-8 flex flex-col items-center justify-center min-h-[300px] relative overflow-hidden">
+<div class="absolute top-4 left-4 flex gap-2">
+<div class="h-2 w-12 bg-tertiary rounded-full opacity-20"></div>
+<div class="h-2 w-6 bg-tertiary rounded-full opacity-20"></div>
+</div>
+<img alt="Scan Receipt" class="w-48 h-48 z-10" data-alt="Elegant smartphone mock-up scanning a white paper receipt with a soft cyan laser line floating in a minimalist room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8tUJKUSDLw6tusGMJpGEQPCx4_1BqTxYdriHPwfXBni4XyQ9Xepy_QxQzEdsvYoTXLfLSDrdjOCbvZ4yw_ozU1eSJWrY2moh_PqGvepcBW-Jtv_V4Y9e48iKAyHZPv7vTzJvtv7EycyP25nIOqeDib8FnOWbi4HNnqR6o4lLTLzRVMPCmXfYjG_UIw2lgwT-x7ubpGL0XfwA4YwxskcNfI2K4XEHRwAzF1SaZWJViBuWfHx3C_t42eiDsCQPqCiNrmpIIY9Oxiw"/>
+<div class="mt-4 bg-white/40 backdrop-blur-md px-6 py-3 rounded-full border border-white/20">
+<span class="font-headline font-bold text-tertiary">Scanning... 84%</span>
+</div>
+</div>
+</div>
+<h2 class="font-headline font-bold text-[2.25rem] leading-tight mb-4 text-on-surface">
+                Scan, Categorize, &amp; Go.
+            </h2>
+<p class="font-body text-tertiary text-lg px-4 mb-8">
+                Simply snap a photo of any receipt or bill to automatically track expenses.
+            </p>
+<div class="flex gap-2 mb-4">
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+<div class="w-8 h-2 rounded-full bg-tertiary"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+</div>
+</section>
+<!-- Screen 2C: Budget -->
+<section class="min-h-[795px] flex flex-col justify-center items-center">
+<!-- Bento Chart Grid -->
+<div class="grid grid-cols-2 gap-4 w-full mb-12">
+<!-- Large Chart Module -->
+<div class="col-span-2 bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline font-semibold text-lg">Monthly Flow</h3>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div class="flex items-end gap-3 h-32 px-2">
+<div class="flex-1 bg-secondary-container rounded-t-full h-[40%]"></div>
+<div class="flex-1 bg-tertiary-container rounded-t-full h-[70%]"></div>
+<div class="flex-1 bg-primary-container rounded-t-full h-[95%]"></div>
+<div class="flex-1 bg-secondary-container rounded-t-full h-[60%]"></div>
+<div class="flex-1 bg-tertiary-container rounded-t-full h-[80%]"></div>
+</div>
+</div>
+<!-- Category Small Bento -->
+<div class="bg-primary-container rounded-xl p-6 aspect-square flex flex-col justify-between">
+<span class="material-symbols-outlined text-on-primary-container text-3xl">restaurant</span>
+<div>
+<div class="text-xs uppercase font-bold tracking-widest text-on-primary-container opacity-60">Dining</div>
+<div class="font-headline font-bold text-2xl text-on-primary-container">$420</div>
+</div>
+</div>
+<!-- Savings Small Bento -->
+<div class="bg-tertiary-container rounded-xl p-6 aspect-square flex flex-col justify-between">
+<span class="material-symbols-outlined text-on-tertiary-container text-3xl">savings</span>
+<div>
+<div class="text-xs uppercase font-bold tracking-widest text-on-tertiary-container opacity-60">Travel</div>
+<div class="font-headline font-bold text-2xl text-on-tertiary-container">82%</div>
+</div>
+</div>
+</div>
+<div class="text-center mb-10">
+<h2 class="font-headline font-bold text-[2.25rem] leading-tight mb-4 text-on-surface">
+                    Set Budgets. Track Progress.
+                </h2>
+<p class="font-body text-secondary text-lg px-4">
+                    Instantly see where your money goes with intuitive bento charts.
+                </p>
+</div>
+<!-- Get Started CTA -->
+<button class="w-full bg-gradient-to-b from-primary to-primary/90 font-headline font-bold text-xl py-6 rounded-full shadow-xl hover:scale-[0.98] transition-transform text-on-primary shadow-primary/30">
+                Get Started
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation (Shell Component) -->
+<!-- Suppressed according to the UX Goal for focused onboarding -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-8 pt-4 bg-white/80 backdrop-blur-xl rounded-t-[3rem] shadow-[0_-8px_32px_rgba(25,28,29,0.04)]">
+<a class="flex flex-col items-center justify-center text-gray-400 p-4 hover:text-[#BA1A20] transition-colors" href="#">
+<span class="material-symbols-outlined">add</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center rounded-full w-16 h-16 -mt-8 shadow-lg Active: scale-90 duration-200 ease-out bg-primary shadow-primary/30 text-on-primary" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-400 p-4 hover:text-[#BA1A20] transition-colors" href="#">
+<span class="material-symbols-outlined">mic</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Voice</span>
+</a>
+</nav>
+<!-- Ghost Bottom Padding to handle the curved nav space if it were visible -->
+<div class="h-12 bg-transparent"></div>
+</body></html>

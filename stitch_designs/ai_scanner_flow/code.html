@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Receipt Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#e7bdb1",
+                        "primary-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-container": "#edeeef",
+                        "tertiary-fixed": "#cbe6ff",
+                        "on-secondary-fixed": "#380c04",
+                        "on-secondary-fixed-variant": "#703629",
+                        "surface-tint": "#ba1a20",
+                        "on-primary-container": "#930010",
+                        "on-error-container": "#93000a",
+                        "primary": "#ba1a20",
+                        "on-tertiary-container": "#004b71",
+                        "on-secondary-container": "#703629",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#8c4d3f",
+                        "secondary-fixed-dim": "#ffb4a4",
+                        "on-primary-fixed-variant": "#930010",
+                        "inverse-on-surface": "#f0f1f2",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#cbe6ff",
+                        "outline": "#926f65",
+                        "surface": "#f8f9fa",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-fixed": "#410003",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-fixed-variant": "#004b71",
+                        "on-error": "#ffffff",
+                        "tertiary": "#21638d",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed": "#ffdad2",
+                        "on-tertiary-fixed": "#001e30",
+                        "primary-fixed": "#ffdad6",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#93cdfc",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface-variant": "#5d4037",
+                        "secondary-container": "#ffdad2",
+                        "on-surface": "#191c1d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "inverse-primary": "#ffb3ac",
+                        "surface-variant": "#e1e3e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .viewfinder-guide {
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.4);
+        }
+        .processing-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background-size: 200% 100%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen overflow-x-hidden">
+<!-- Screen 4A: Viewfinder -->
+<div class="relative min-h-screen flex flex-col bg-black" id="screen-4a">
+<!-- Top Bar (Shared Component Logic) -->
+<header class="flex justify-between items-center w-full px-6 py-4 absolute top-0 left-0 z-50">
+<span class="Plus Jakarta Sans bold text-sm tracking-tight text-white">11:16</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-white">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-white">battery_very_low</span>
+</div>
+</header>
+<!-- Camera Background -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-80" data-alt="Close-up POV of a hand holding a white paper receipt on a textured wooden table in a brightly lit cafe environment" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCE5VcGGIghAF4JQ-cudLlJVu_3O_zVanw_YjCPLV5xLQp5plSyWINvRgk-1O0gUHUpPPH2qVRzYOq6Se5oFA-8RjPdKS4FydRLqMNCgh4en_K5TgjQuhFmpt3NlZCNdF583ZU_qLdQFOaTYImGS1Hy_oZF3xgJwBEVMV3M6TQkA7iwzHd6jZ05H7OxtMXasFI7BZSk4MzlZASOdDKoUrIeIXIqFziuYaJcF0D7Rye7CsEnDCLT5Vj4gTBMZUIejLNpxMiT49pLFQ')">
+</div>
+</div>
+<!-- Viewfinder Overlay -->
+<div class="relative z-10 flex-1 flex flex-col items-center justify-center">
+<div class="w-[85%] aspect-[3/4] border-2 border-white/40 rounded-xl viewfinder-guide relative">
+<!-- Corner Accents -->
+<div class="absolute -top-1 -left-1 w-8 h-8 border-t-4 border-l-4 border-white rounded-tl-lg"></div>
+<div class="absolute -top-1 -right-1 w-8 h-8 border-t-4 border-r-4 border-white rounded-tr-lg"></div>
+<div class="absolute -bottom-1 -left-1 w-8 h-8 border-b-4 border-l-4 border-white rounded-bl-lg"></div>
+<div class="absolute -bottom-1 -right-1 w-8 h-8 border-b-4 border-r-4 border-white rounded-br-lg"></div>
+</div>
+<p class="mt-8 text-white font-headline font-semibold text-lg drop-shadow-md">Align receipt and tap to scan</p>
+</div>
+<!-- Camera Controls -->
+<div class="relative z-10 p-12 flex justify-between items-center">
+<button class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined">flash_off</span>
+</button>
+<!-- Voice/Add Action Button (Shared FAB Logic) -->
+<button class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center shadow-lg shadow-primary/40 transform transition-transform hover:scale-105 active:scale-95 ring-4 ring-white/20">
+<span class="material-symbols-outlined text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined">photo_library</span>
+</button>
+</div>
+</div>
+<!-- Screen 4B: Processing Overlay (Hidden by default, shown for flow) -->
+<div class="hidden fixed inset-0 z-[100] bg-background/80 backdrop-blur-2xl flex flex-col items-center justify-center" id="screen-4b">
+<div class="relative">
+<div class="w-32 h-32 rounded-full border-4 border-primary/10 flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-primary/20 animate-pulse"></div>
+<span class="material-symbols-outlined text-5xl text-primary animate-bounce">auto_awesome</span>
+</div>
+<!-- Progress Line -->
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-48 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3 rounded-full"></div>
+</div>
+</div>
+<h2 class="mt-16 font-headline font-bold text-2xl text-on-surface">Processing with AI</h2>
+<p class="mt-2 font-body text-on-surface-variant">Categorizing items...</p>
+</div>
+<!-- Screen 4C: Review (Bento Layout) -->
+<main class="hidden min-h-screen flex flex-col bg-background pb-32" id="screen-4c">
+<!-- Header -->
+<header class="bg-[#F8F9FA] dark:bg-gray-900 flex justify-between items-center w-full px-6 py-4">
+<span class="Plus Jakarta Sans bold text-sm tracking-tight text-[#BA1A20]">11:18</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-gray-500">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-gray-500">battery_very_low</span>
+</div>
+</header>
+<div class="px-6 pt-4 space-y-6">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline font-extrabold text-2xl tracking-tight">Review Scan</h1>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Receipt Thumbnail -->
+<div class="col-span-2 h-48 bg-surface-container-lowest rounded-xl overflow-hidden p-2">
+<div class="w-full h-full rounded-lg bg-cover bg-center" data-alt="Top down photo of a supermarket paper receipt showing milk and eggs line items with clear pricing" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCzdqYCcKw7Wogy91BH9fphF48cgVISzdMXeNcxej2HOzkD46QHQ8KWoyn0fjIRdOx8WLIgw_KVjw5vlBC0GpNo4YE-vCQsMuieQDZrfNf3NE6BbuO-JCWVF_JxXc3h6_oUz-MZMHlG_Kre8iNpTIMjjgx7JOE1NW-gz_Qglnla1R5qcA90t9D7YJSZSqUogPshTJE56oVhHSSIkwWM2iqrL2eABzmjNIrbMaRvtOejBNOCp5z1d4pU8PvEW6hQeWLSmMEB7wPbhA')">
+</div>
+</div>
+<!-- Total Amount -->
+<div class="col-span-1 bg-surface-container-lowest rounded-xl p-6 flex flex-col justify-between">
+<span class="font-body text-xs text-on-surface-variant font-semibold uppercase tracking-wider">Total Amount</span>
+<div class="mt-2">
+<span class="font-headline font-bold text-3xl text-on-surface">$45.20</span>
+</div>
+</div>
+<!-- Date -->
+<div class="col-span-1 bg-surface-container-lowest rounded-xl p-6 flex flex-col justify-between">
+<span class="font-body text-xs text-on-surface-variant font-semibold uppercase tracking-wider">Date</span>
+<div class="mt-2">
+<span class="font-headline font-bold text-lg text-on-surface">Nov 12, 2023</span>
+</div>
+</div>
+<!-- Suggested Category -->
+<div class="col-span-2 bg-secondary-container rounded-xl p-6 flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-secondary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+</div>
+<div>
+<span class="font-body text-xs text-on-secondary-container font-semibold uppercase tracking-wider">Suggested Category</span>
+<h3 class="font-headline font-bold text-xl text-on-secondary-container">Shopping</h3>
+</div>
+<button class="ml-auto w-10 h-10 rounded-full bg-white/50 flex items-center justify-center">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<!-- Itemized List Bento -->
+<div class="col-span-2 bg-surface-container-lowest rounded-xl p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline font-bold text-lg">Itemized List</h3>
+<span class="text-xs bg-surface-container-high px-3 py-1 rounded-full font-bold">2 ITEMS</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">grocery</span>
+<span class="font-body font-medium">Milk</span>
+</div>
+<span class="font-headline font-bold">$3.00</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">egg</span>
+<span class="font-body font-medium">Eggs</span>
+</div>
+<span class="font-headline font-bold">$4.00</span>
+</div>
+<button class="w-full py-3 mt-2 border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant font-semibold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> Add Item
+                        </button>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full py-5 bg-primary text-white font-headline font-bold rounded-full shadow-lg shadow-primary/20 transform transition-transform hover:scale-[1.02] active:scale-95">
+                Save Transaction
+            </button>
+</div>
+</main>
+<!-- Shared Navigation Shell (Only for Screen 4C - Content Canvas Rule) -->
+<nav class="hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-8 pt-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-t-[3rem] shadow-[0_-8px_32px_rgba(25,28,29,0.04)]" id="bottom-nav">
+<a class="flex flex-col items-center justify-center text-gray-400 p-4 hover:text-[#BA1A20] transition-colors" href="#">
+<span class="material-symbols-outlined">add</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#BA1A20] text-white rounded-full w-16 h-16 -mt-8 shadow-lg shadow-[#BA1A20]/20 transform transition-transform active:scale-90 duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-400 p-4 hover:text-[#BA1A20] transition-colors" href="#">
+<span class="material-symbols-outlined">mic</span>
+<span class="Plus Jakarta Sans font-semibold text-[10px] uppercase tracking-widest mt-1">Voice</span>
+</a>
+</nav>
+<!-- Navigation logic simulation (Internal use only, not JS) -->
+<!-- Screen 4C and Bottom Nav would be set to 'flex' and 'block' respectively for the Review state -->
+<style>
+        /* Mocking the transition states for presentation - only 4C is active in this display */
+        #screen-4a { display: none; }
+        #screen-4c { display: flex; }
+        #bottom-nav { display: flex; }
+    </style>
+</body></html>
